@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 Gustavo & Yasmin 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0d001a, #3d0066);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  max-width: 600px;
+  padding: 20px;
+  animation: aparecer 1.5s ease;
+}
+
+h1 {
+  font-size: 2.3em;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #d98cff;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #a020f0;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(160,32,240,0.5);
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #c060ff;
+  box-shadow: 0 0 25px rgba(192,96,255,0.8);
+}
+
+.mensagem {
+  display: none;
+  margin-top: 20px;
+  padding: 25px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  line-height: 1.7;
+  animation: aparecer 1s ease;
+}
+
+.coracao {
+  position: absolute;
+  animation: subir linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px) {
+  h1 { font-size: 1.8em; }
+  .mensagem { font-size: 14px; }
+  button { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💜 Feliz dois meses 💜</h1>
+  <h2>Gustavo 💕 Yasmin</h2>
+
+  <button onclick="iniciar()">
+    Clique aqui ❤️
+  </button>
+
+  <div class="mensagem" id="msg">
+
+    <p>
+      2 meses... passou rápido, né?<br><br>
+
+      Mas isso significa também o quanto a gente se gosta
+      e o quanto eu gosto de você.<br><br>
+
+      Mas não é isso que eu quero falar...<br><br>
+
+      Eu quero falar sobre como esse namoro é especial pra mim.<br><br>
+
+      Pra muitos pode ser pouco,
+      só o começo de uma longa história...<br><br>
+
+      Mas pra mim já significa muito.<br><br>
+
+      Eu quero te chamar de várias formas,
+      mas a principal forma é:<br><br>
+
+      <b>minha morena 💕</b><br><br>
+
+      Esse é o apelido que eu quero te chamar toda hora.<br><br>
+
+      Mas nem sempre vou querer conversar
+      ou então mandar foto...<br><br>
+
+      E mesmo assim,
+      isso não muda o que eu sinto.<br><br>
+
+      Esse é o começo da nossa pequena história.<br><br>
+
+      Sim, eu quero ficar com você.<br><br>
+
+      Mas nem sempre vou querer ficar conversando,
+      e não peço pra se afastar...<br><br>
+
+      Eu quero que fique perto.<br><br>
+
+      Mas quando eu falar que tá de boa,
+      se afasta um pouco, por favor.<br><br>
+
+      Enfim...<br><br>
+
+      Estamos juntos há 2 meses
+      e eles foram tudo pra mim.<br><br>
+
+      Quando estiver mal, me fala.<br><br>
+
+      Ou até quando não quiser algo,
+      eu vou entender...<br><br>
+
+      Mas não esconde nada de mim.<br><br>
+
+      Te amo mil milhões 💖
+    </p>
+
+  </div>
+
+</div>
+
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b9c6d.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function iniciar() {
+  document.getElementById("msg").style.display = "block";
+
+  const musica = document.getElementById("musica");
+  musica.play();
+
+  setTimeout(() => {
+    final();
+  }, 10000);
+}
+
+function final() {
+
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: radial-gradient(circle, #1a0033, #000);
+    color:white;
+    font-family:Poppins;
+    text-align:center;
+    padding:20px;
+  ">
+
+    <h1>💜 Gustavo 💕 Yasmin 💜</h1>
+    <h2>Vamos continuar essa história?</h2>
+
+    <div>
+      <button onclick="respostaSim()">
+        Sim, vamos continuar 💕
+      </button>
+
+      <button onclick="respostaNao()" style="
+        background:#444;
+        margin-left:10px;
+      ">
+        Não, esse é o fim...
+      </button>
+    </div>
+
+  </div>`;
+}
+
+function respostaSim() {
+  document.body.innerHTML = `
+  <div style="height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;background:black;color:white;font-family:Poppins;text-align:center;">
+    <h1 style="color:#d98cff;">💜 Gustavo & Yasmin 💜</h1>
+    <p>Esse é só o começo da nossa história...</p>
+  </div>`;
+}
+
+function respostaNao() {
+  document.body.innerHTML = `
+  <div style="height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;background:black;color:white;font-family:Poppins;text-align:center;">
+    <h1>Mesmo assim... você sempre vai ser importante pra mim 💜</h1>
+  </div>`;
+}
+
+function criarCoracao() {
+  const c = document.createElement("div");
+  c.classList.add("coracao");
+  c.innerHTML = "💖";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.fontSize = (Math.random() * 20 + 10) + "px";
+  c.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 5000);
+}
+
+setInterval(criarCoracao, 900);
+</script>
+
+</body>
+</html>
